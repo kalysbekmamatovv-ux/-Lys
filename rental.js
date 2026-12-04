@@ -1,4 +1,4 @@
-const FLEET_URL = "fleet.json?t=" + Date.now();
+const FLEET_URL = "fleet.json?v=" + Date.now();
 let allFleetItems = [];
 let activeFilter = "all";
 
@@ -10,6 +10,13 @@ function escapeHtml(val) {
         .replaceAll('"', """);
 }
 
+function showPageMessage(text) {
+    const grid = document.getElementById("fleet-grid");
+    if (grid) {
+        grid.innerHTML = `<p style="padding:16px;background:#fff;border-radius:12px;border:1px solid #e4e4e7;">${escapeHtml(text)}</p>`;
+    }
+}
+
 function renderFleetGrid() {
     const grid = document.getElementById("fleet-grid");
     if (!grid) return;
@@ -19,11 +26,11 @@ function renderFleetGrid() {
         : allFleetItems.filter((item) => item.category === activeFilter);
 
     if (!list.length) {
-        grid.innerHTML = "<p>В этой категории пока нет доступного транспорта.</p>";
+        showPageMessage("В этой категории пока нет доступного транспорта.");
         return;
     }
 
-    // Поле partner_phone намеренно не отображается на сайте
+    // Телефон партнёра (partner_phone) на сайте не отображается
     grid.innerHTML = list.map((item) => {
         const badgeText = item.category === "ebike" ? "🚲 Электровелосипед" : "🚗 Авто";
         return `
@@ -67,15 +74,20 @@ document.querySelectorAll(".brand-switcher .switch-btn").forEach((btn) => {
     });
 });
 
-fetch(FLEET_URL)
-    .then((res) => (res.ok ? res.json() : []))
-    .then((data) => {
+async function loadFleet() {
+    try {
+        const res = await fetch(FLEET_URL, { cache: "no-store" });
+        if (!res.ok) {
+            showPageMessage(`Не удалось загрузить fleet.json (код ${res.status}). Проверьте, что файл лежит рядом с rental.html.`);
+            return;
+        }
+        const text = await res.text();
+        const data = JSON.parse(text);
         allFleetItems = Array.isArray(data) ? data : [];
         renderFleetGrid();
-    })
-    .catch(() => {
-        const grid = document.getElementById("fleet-grid");
-        if (grid) {
-            grid.innerHTML = "<p>Не удалось загрузить каталог аренды.</p>";
-        }
-    });
+    } catch (err) {
+        showPageMessage("Ошибка при чтении fleet.json: " + (err && err.message ? err.message : "проверьте файл"));
+    }
+}
+
+loadFleet();
