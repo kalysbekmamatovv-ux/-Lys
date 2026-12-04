@@ -1,6 +1,6 @@
 // === НАСТРОЙКИ TELEGRAM (подставь свои данные при запуске) ===
-const BOT_TOKEN = '9080841501:AAH-lc-M7LFeTov0VEdYWs59R5F8ttWo3AQ';
-const CHAT_ID = '-1005980246514';
+const BOT_TOKEN = '9080841501:AAH-lc-M7LFeTov0VEdYWs59R5F8ttWo3AQ1';
+const CHAT_ID = '-10059802465141';
 
 // База данных контента для двух разделов и 4 подразделов
 const parkData = {
