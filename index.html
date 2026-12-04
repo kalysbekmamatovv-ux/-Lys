@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- Основные SEO-заголовки для поиска в Бишкеке и Кыргызстане -->
     <title>Taxipark_Lys — Таксопарк Яндекс Такси и Wildberries в Бишкеке и Кыргызстане</title>
-    <meta name="description" content="Официальный таксопарк Taxipark_Lys в Бишкеке и Кыргызстане. Подключение водителей к Яндекс Такси (Яндекс Про) и курьеров к доставке Wildberries. Низкая комиссия, моментальные выплаты 24/7, помощь с лицензией.">
-    <meta name="keywords" content="Taxipark_Lys, таксопарк Бишкек, таксопарк Кыргызстан, Яндекс Такси Бишкек подключение, Яндекс Про Кыргызстан, Wildberries курьер Бишкек, доставка Вайлдберриз Кыргызстан, лицензия такси Бишкек">
+    <meta name="description" content="Официальный таксопарк Taxipark_Lys в Бишкеке и Кыргызстане. Подключение водителей к Яндекс Такси (Яндекс Про) и курьеров к доставке Wildberries. Низкая комиссия, моментальные выплаты 24/7, аренда авто и электровелосипедов.">
+    <meta name="keywords" content="Taxipark_Lys, таксопарк Бишкек, таксопарк Кыргызстан, Яндекс Такси Бишкек подключение, Яндекс Про Кыргызстан, Wildberries курьер Бишкек, доставка Вайлдберриз Кыргызстан, аренда авто электровелосипед Бишкек">
     <meta name="robots" content="index, follow">
 
-    <!-- Open Graph (для красивых ссылок при отправке в WhatsApp, Telegram и соцсетях) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Taxipark_Lys — Подключение к Яндекс Такси и Wildberries (Бишкек, КР)">
     <meta property="og:description" content="Подключайтесь к Яндекс Такси и доставке Wildberries в Бишкеке и по всему Кыргызстану через Taxipark_Lys. Вывод средств 24/7, онлайн-регистрация за 10 минут.">
     <meta property="og:image" content="logo.jpg">
     <meta property="og:locale" content="ru_RU">
 
-    <!-- Структурированные данные Schema.org для поисковиков (Google / Яндекс) -->
+    <!-- Структурированные данные Schema.org -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -40,7 +40,6 @@
     </script>
 
     <link rel="stylesheet" href="style.css">
-    <!-- Подключение современного шрифта Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="theme-yandex">
@@ -49,7 +48,7 @@
     <header class="header">
         <div class="container header-container">
             <div class="logo">
-                <img src="til.jpg" alt="Логотип Taxipark_Lys — партнёр Яндекс Такси и Wildberries" class="logo-img">
+                <img src="logo.jpg" alt="Логотип Taxipark_Lys — партнёр Яндекс Такси и Wildberries" class="logo-img">
                 <span class="logo-text"><strong>Taxipark_Lys</strong></span>
             </div>
 
@@ -90,12 +89,32 @@
 
             <!-- Контейнер для динамического контента подразделов -->
             <div class="content-card" id="tab-content">
-                <!-- Начальный контент для мгновенной индексации поисковиками -->
                 <h2>Taxipark_Lys — подключение к Яндекс Такси и Wildberries в Бишкеке</h2>
                 <p class="lead">Официальный партнёр Яндекс Про и доставки Wildberries в Кыргызстане. Выбирайте раздел выше, чтобы узнать комиссию, список документов и условия работы.</p>
             </div>
         </div>
     </main>
+
+    <!-- Каталог аренды авто и электровелосипедов -->
+    <section class="fleet-section" id="fleet-section">
+        <div class="container">
+            <div class="fleet-header">
+                <div>
+                    <h2>Аренда авто и электровелосипедов</h2>
+                    <p class="lead">Актуальный транспорт от партнёров Taxipark_Lys в Бишкеке — обновляется через бота.</p>
+                </div>
+                <div class="fleet-filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="car">🚗 Авто</button>
+                    <button class="filter-btn" data-filter="ebike">🚲 Электровелосипеды</button>
+                </div>
+            </div>
+
+            <div class="fleet-grid" id="fleet-grid">
+                <p>Загрузка доступного транспорта...</p>
+            </div>
+        </div>
+    </section>
 
     <!-- Форма быстрой заявки -->
     <section class="connect-section" id="connect-form">
@@ -113,7 +132,7 @@
 
                 <form class="lead-form" id="leadForm">
                     <input type="hidden" id="selectedService" name="service" value="Яндекс Такси">
-                    
+
                     <div class="form-group">
                         <label for="userName">Ваше имя</label>
                         <input type="text" id="userName" placeholder="Например: Азамат" required>
@@ -144,7 +163,7 @@
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-brand">
-                <img src="til.jpg" alt="Логотип Taxipark_Lys" class="footer-logo-img">
+                <img src="logo.jpg" alt="Логотип Taxipark_Lys" class="footer-logo-img">
                 <div>
                     <strong>Taxipark_Lys</strong> — таксопарк Яндекс Такси и Wildberries в Бишкеке и Кыргызстане.
                 </div>
