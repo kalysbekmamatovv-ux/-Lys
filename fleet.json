@@ -1,5 +1,19 @@
 [
   {
+    "id": "FLT-1796411766-9565",
+    "category": "car",
+    "title": "Land cruiser",
+    "price": "5600",
+    "specs": "Можно короче за что то это сделать вот по этому",
+    "image": "img/fleet_1796411766.jpg",
+    "status": "available",
+    "partner_id": 8846859565,
+    "partner_name": "Котокбаш Элдор",
+    "partner_company": "—",
+    "partner_phone": "777 777 777",
+    "partner_address": "—"
+  },
+  {
     "id": 1796366912,
     "category": "car",
     "title": "Абду гей",
