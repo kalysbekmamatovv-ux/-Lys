@@ -1,5 +1,20 @@
 [
   {
+    "id": "FLT-1796412793-9565",
+    "category": "car",
+    "title": "Негр",
+    "price": "Негр",
+    "specs": "Негр",
+    "image": "img/fleet_1796412793.jpg",
+    "status": "available",
+    "partner_id": 8846859565,
+    "partner_username": "timepikassa",
+    "partner_name": "➕ Добавить авто / электровелосипед",
+    "partner_company": "➕ Добавить авто / электровелосипед",
+    "partner_phone": "➕ Добавить авто / электровелосипед",
+    "partner_address": "➕ Добавить авто / электровелосипед"
+  },
+  {
     "id": "FLT-1796411766-9565",
     "category": "car",
     "title": "Land cruiser",
