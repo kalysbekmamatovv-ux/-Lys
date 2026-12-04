@@ -1,49 +1,48 @@
 const FLEET_URL = "fleet.json?v=" + Date.now();
-let allFleetItems = [];
-let activeFilter = "all";
+let fleetItems = [];
+let selectedFilter = "all";
 
-function escapeHtml(val) {
-    return String(val ?? "")
-        .replaceAll("&", "&")
-        .replaceAll("<", "<")
-        .replaceAll(">", ">")
-        .replaceAll('"', """);
+function esc(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 }
 
-function showPageMessage(text) {
+function setStatusBox(message) {
     const grid = document.getElementById("fleet-grid");
-    if (grid) {
-        grid.innerHTML = `<p style="padding:16px;background:#fff;border-radius:12px;border:1px solid #e4e4e7;">${escapeHtml(text)}</p>`;
-    }
+    if (!grid) return;
+    grid.innerHTML = `<p style="padding:16px;background:#ffffff;border-radius:12px;border:1px solid #e4e4e7;">${esc(message)}</p>`;
 }
 
-function renderFleetGrid() {
+function renderCards() {
     const grid = document.getElementById("fleet-grid");
     if (!grid) return;
 
-    const list = activeFilter === "all"
-        ? allFleetItems
-        : allFleetItems.filter((item) => item.category === activeFilter);
+    const filtered = selectedFilter === "all"
+        ? fleetItems
+        : fleetItems.filter((item) => item && item.category === selectedFilter);
 
-    if (!list.length) {
-        showPageMessage("В этой категории пока нет доступного транспорта.");
+    if (!filtered.length) {
+        setStatusBox("В этой категории пока нет доступного транспорта.");
         return;
     }
 
-    // Телефон партнёра (partner_phone) на сайте не отображается
-    grid.innerHTML = list.map((item) => {
-        const badgeText = item.category === "ebike" ? "🚲 Электровелосипед" : "🚗 Авто";
+    grid.innerHTML = filtered.map((item) => {
+        const isEbike = item.category === "ebike";
+        const badge = isEbike ? "🚲 Электровелосипед" : "🚗 Авто";
         return `
-            <article class="fleet-card" data-id="${escapeHtml(item.id)}">
-                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="fleet-img" loading="lazy">
+            <article class="fleet-card" data-id="${esc(item.id)}">
+                <img src="${esc(item.image)}" alt="${esc(item.title)}" class="fleet-img" loading="lazy">
                 <div class="fleet-body">
                     <div class="fleet-top-row">
-                        <span class="fleet-badge">${badgeText}</span>
-                        <span class="fleet-id">ID: ${escapeHtml(item.id)}</span>
+                        <span class="fleet-badge">${badge}</span>
+                        <span class="fleet-id">ID: ${esc(item.id)}</span>
                     </div>
-                    <h3 class="fleet-title">${escapeHtml(item.title)}</h3>
-                    <div class="fleet-price">${escapeHtml(item.price)}</div>
-                    <p class="fleet-specs">${escapeHtml(item.specs)}</p>
+                    <h3 class="fleet-title">${esc(item.title)}</h3>
+                    <div class="fleet-price">${esc(item.price)}</div>
+                    <p class="fleet-specs">${esc(item.specs)}</p>
                     <a href="index.html#connect-form" class="btn btn-primary btn-block">Оставить заявку</a>
                 </div>
             </article>
@@ -51,43 +50,47 @@ function renderFleetGrid() {
     }).join("");
 }
 
-document.querySelectorAll(".fleet-filters .filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".fleet-filters .filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderFleetGrid();
+function bindFilterButtons() {
+    const buttons = document.querySelectorAll(".fleet-filters .filter-btn");
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedFilter = btn.getAttribute("data-filter") || "all";
+            renderCards();
+        });
     });
-});
+}
 
-document.querySelectorAll(".brand-switcher .switch-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".brand-switcher .switch-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        if (btn.dataset.brand === "wb") {
-            document.body.classList.remove("theme-yandex");
-            document.body.classList.add("theme-wb");
-        } else {
-            document.body.classList.remove("theme-wb");
-            document.body.classList.add("theme-yandex");
-        }
+function bindThemeButtons() {
+    const switchButtons = document.querySelectorAll(".brand-switcher .switch-btn");
+    switchButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            switchButtons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const brand = btn.getAttribute("data-brand");
+            document.body.classList.remove("theme-yandex", "theme-wb");
+            document.body.classList.add(brand === "wb" ? "theme-wb" : "theme-yandex");
+        });
     });
-});
+}
 
-async function loadFleet() {
+async function initRentalPage() {
+    bindFilterButtons();
+    bindThemeButtons();
+
     try {
-        const res = await fetch(FLEET_URL, { cache: "no-store" });
-        if (!res.ok) {
-            showPageMessage(`Не удалось загрузить fleet.json (код ${res.status}). Проверьте, что файл лежит рядом с rental.html.`);
+        const response = await fetch(FLEET_URL, { cache: "no-store" });
+        if (!response.ok) {
+            setStatusBox(`Файл fleet.json не загрузился (ошибка ${response.status}).`);
             return;
         }
-        const text = await res.text();
-        const data = JSON.parse(text);
-        allFleetItems = Array.isArray(data) ? data : [];
-        renderFleetGrid();
-    } catch (err) {
-        showPageMessage("Ошибка при чтении fleet.json: " + (err && err.message ? err.message : "проверьте файл"));
+        const data = await response.json();
+        fleetItems = Array.isArray(data) ? data : [];
+        renderCards();
+    } catch (error) {
+        setStatusBox("Ошибка загрузки данных транспорта. Проверьте файл fleet.json.");
     }
 }
 
-loadFleet();
+document.addEventListener("DOMContentLoaded", initRentalPage);
