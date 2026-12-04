@@ -1,5 +1,14 @@
 [
   {
+    "id": 1796366742,
+    "category": "car",
+    "title": "Хуйдай Элдор",
+    "price": "50сом даже бесплатно",
+    "specs": "Нормально брат",
+    "image": "img/fleet_1796366742.jpg",
+    "status": "available"
+  },
+  {
     "id": 1,
     "category": "car",
     "title": "Hyundai Sonata (Газ / Бензин)",
