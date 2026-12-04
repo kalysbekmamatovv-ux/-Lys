@@ -1,19 +1,5 @@
 [
   {
-    "id": "FLT-1796410796-9565",
-    "category": "car",
-    "title": "Хуйдай",
-    "price": "450",
-    "specs": "Хуйня",
-    "image": "img/fleet_1796410796.jpg",
-    "status": "available",
-    "partner_id": 8846859565,
-    "partner_name": "Котокбаш Элдор",
-    "partner_company": "—",
-    "partner_phone": "777 777 777",
-    "partner_address": "—"
-  },
-  {
     "id": 1796366912,
     "category": "car",
     "title": "Абду гей",
