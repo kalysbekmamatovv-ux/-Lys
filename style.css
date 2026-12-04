@@ -10,7 +10,7 @@
     --text-main: #18181B;
     --text-muted: #52525B;
     --border-color: #E4E4E7;
-    
+
     /* Шапка в стиле Яндекс */
     --header-bg: #FFCC00;
     --header-text: #18181B;
@@ -227,7 +227,7 @@ body {
     width: 100%;
 }
 
-/* Подразделы (Табы — на ПК в ряд, на телефоне сеткой 2x2 без скролла) */
+/* Подразделы (Табы) */
 .main-content {
     padding: 36px 0 48px;
 }
@@ -335,6 +335,115 @@ body {
     border-radius: 8px;
     margin-top: 20px;
     font-size: 0.92rem;
+}
+
+/* Каталог аренды */
+.fleet-section {
+    padding: 10px 0 48px;
+}
+
+.fleet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.fleet-header h2 {
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+}
+
+.fleet-header .lead {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.fleet-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    color: var(--text-main);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: var(--primary-text);
+    border-color: var(--primary);
+}
+
+.fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.fleet-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.fleet-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #E4E4E7;
+}
+
+.fleet-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.fleet-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+}
+
+.fleet-title {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.fleet-price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.fleet-specs {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    flex: 1;
 }
 
 /* Форма заявки */
@@ -500,7 +609,6 @@ body {
         width: 100%;
     }
 
-    /* Сетка 2x2 на телефоне — все 4 раздела сразу видны на экране */
     .sub-nav {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
