@@ -416,16 +416,28 @@ body {
     flex: 1;
 }
 
+.fleet-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
 .fleet-badge {
     display: inline-block;
-    align-self: flex-start;
     background: var(--accent-bg);
     border: 1px solid var(--accent-border);
     font-size: 0.78rem;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 99px;
-    margin-bottom: 10px;
+}
+
+.fleet-id {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
 }
 
 .fleet-title {
