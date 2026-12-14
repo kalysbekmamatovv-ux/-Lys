@@ -55,14 +55,5 @@
     "partner_company": "—",
     "partner_phone": "777 777 777",
     "partner_address": "—"
-  },
-  {
-    "id": 1,
-    "category": "car",
-    "title": "Hyundai Sonata (Газ / Бензин)",
-    "price": "1 800 сом / сутки",
-    "specs": "2018 г., АКПП, лицензия такси, депозит 5 000 сом",
-    "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80",
-    "status": "available"
   }
 ]
