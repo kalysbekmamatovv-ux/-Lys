@@ -1,5 +1,18 @@
 [
   {
+    "id": "М000001",
+    "category": "car",
+    "title": "Туксон",
+    "price": "18000",
+    "specs": "Охуенно",
+    "image": "img/fleet_1797234784.jpg",
+    "status": "available",
+    "partner_id": 8846859565,
+    "partner_username": "timepikassa",
+    "partner_name": "Мурзабек",
+    "partner_company": "Нурбек"
+  },
+  {
     "id": "FLT-1796413401-1091",
     "category": "ebike",
     "title": "Мустанг",
